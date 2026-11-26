@@ -2,8 +2,17 @@ const { JSDOM } = require("jsdom");
 
 function normalizeURL(urlString) {
   const url = new URL(urlString);
-
-  const host = url.host.toLowerCase();
+//داله url عشا نتستخرج من الروابط
+// url.protocol	"https:"
+// url.hostname	"example.com"
+// url.host	"example.com"
+// url.pathname	"/products/"
+const host = url.host.toLowerCase();
+  // يشيل الشرطه من النهايه عشان يوحد الكل
+//   \/	ابحث عن الشرطة /
+// +	واحدة أو أكثر
+// $	في نهاية النص فقط
+// ""	استبدل المطابقة بنص فارغ
   const path = url.pathname.replace(/\/+$/, "");
 
   return host + path;
@@ -17,6 +26,9 @@ function getURLsFromHTML(html, baseURL) {
 
   for (const link of links) {
     try {
+        // تجيب بس الرابط يعني زي كذا getAttribute
+        // /cars 
+        // بدل كذا <a href="/cars">Cars</a>
       const url = new URL(link.getAttribute("href"), baseURL);
 
       if (url.protocol === "http:" || url.protocol === "https:") {
